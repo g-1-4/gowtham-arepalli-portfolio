@@ -1,0 +1,603 @@
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap");
+@import "tailwindcss";
+
+html {
+  font-size: 90%;
+}
+
+:root,
+body {
+  font-family: "Pixelify Sans", monospace;
+}
+
+:root {
+  --pixel-cursor-normal: url("/assets/pixel-cursor-arrow.svg") 2 1, auto;
+  --pixel-cursor-pointer: url("/assets/pixel-cursor-pointer.svg") 9 1, pointer;
+  --pixel-cursor-disabled: not-allowed;
+  --pixel-cursor-text: url("/assets/pixel-cursor-text.svg") 6 10, text;
+}
+
+:where(html, body, body *) {
+  cursor: var(--pixel-cursor-normal) !important;
+}
+
+:where(
+  a,
+  a *,
+  button,
+  button *,
+  select,
+  select *,
+  summary,
+  summary *,
+  [role="button"],
+  [role="button"] *,
+  [role="link"],
+  [role="link"] *,
+  [tabindex]:not([tabindex="-1"]),
+  [tabindex]:not([tabindex="-1"]) *,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"]
+) {
+  cursor: var(--pixel-cursor-pointer) !important;
+}
+
+:where(button[data-sending="true"], button[data-sending="true"] *) {
+  cursor: var(--pixel-cursor-disabled) !important;
+}
+
+:where(
+  input:not(
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"]
+  ),
+  textarea,
+  [contenteditable]:not([contenteditable="false"]),
+  [contenteditable]:not([contenteditable="false"]) *,
+  [role="textbox"],
+  [role="textbox"] *
+) {
+  cursor: var(--pixel-cursor-text) !important;
+}
+
+.theme-border-hover {
+  transition: border-color 0.3s ease;
+}
+
+.theme-border-hover:hover {
+  border-color: var(--theme-color, #0ea5e9);
+}
+
+.pattern-card-arrow {
+  color: rgb(255 255 255 / 0.8);
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.group:hover .pattern-card-arrow {
+  color: var(--pattern-arrow-color, var(--theme-color, #0ea5e9));
+  transform: translate(0.3rem, -0.3rem);
+}
+
+/* Dimming/blink pulse for active status dot */
+.pulse-dim {
+  animation: pulseDim 2s ease-in-out infinite;
+}
+
+@keyframes pulseDim {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   PATTERN CARDS
+   ========================================================= */
+
+.pattern-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   MEDIA MOSAIC PATTERN
+   Used for Photos / Media
+   ========================================================= */
+
+.media-mosaic-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.025), transparent 38%), #101014;
+  overflow: hidden;
+}
+
+.media-mosaic-cell {
+  position: relative;
+  border-right: 1px solid rgb(255 255 255 / 0.035);
+  border-bottom: 1px solid rgb(255 255 255 / 0.035);
+  background: color-mix(
+    in srgb,
+    var(--media-cell-color) calc(var(--media-cell-strength) * 82%),
+    #111114
+  );
+  opacity: calc(0.38 + var(--media-cell-strength));
+  transition:
+    background 220ms ease,
+    opacity 220ms ease,
+    filter 220ms ease;
+}
+
+.media-mosaic-cell:nth-child(3n) {
+  clip-path: polygon(18% 0, 100% 0, 82% 100%, 0 100%);
+}
+
+.media-mosaic-cell:nth-child(7n) {
+  filter: brightness(1.18);
+}
+
+.media-scanline {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  height: 28%;
+  top: -30%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--pattern-media-color, #ffffff) 18%, transparent),
+    transparent
+  );
+  filter: blur(3px);
+  animation: media-scan 5.5s linear infinite;
+}
+
+.media-cursor-glow {
+  position: absolute;
+  z-index: 2;
+  width: 70px;
+  height: 70px;
+  border: 1px solid var(--pattern-media-color, rgb(255 255 255 / 0.35));
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow:
+    0 0 18px var(--pattern-media-color, rgb(255 255 255 / 0.12)),
+    inset 0 0 14px var(--pattern-media-color, rgb(255 255 255 / 0.08));
+  animation: media-glow-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes media-scan {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(470%);
+  }
+}
+
+@keyframes media-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 0.82;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.05;
+  }
+}
+
+/* =========================================================
+   PROJECT HEXAGON PATTERN
+   Used for Projects
+   ========================================================= */
+
+.pattern-projects {
+  background-image:
+    linear-gradient(
+      30deg,
+      transparent 12%,
+      var(--pattern-project-color, rgba(220, 38, 38, 0.36)) 12.5% 13.5%,
+      transparent 14% 86%,
+      var(--pattern-project-color, rgba(220, 38, 38, 0.36)) 86.5% 87.5%,
+      transparent 88%
+    ),
+    linear-gradient(
+      150deg,
+      transparent 12%,
+      var(--pattern-project-color, rgba(220, 38, 38, 0.36)) 12.5% 13.5%,
+      transparent 14% 86%,
+      var(--pattern-project-color, rgba(220, 38, 38, 0.36)) 86.5% 87.5%,
+      transparent 88%
+    ),
+    linear-gradient(
+      30deg,
+      transparent 24%,
+      var(--pattern-project-color-secondary, rgba(220, 38, 38, 0.14)) 24.5%
+        25.5%,
+      transparent 26% 74%,
+      var(--pattern-project-color-secondary, rgba(220, 38, 38, 0.14)) 74.5%
+        75.5%,
+      transparent 76%
+    ),
+    linear-gradient(
+      150deg,
+      transparent 24%,
+      var(--pattern-project-color-secondary, rgba(220, 38, 38, 0.14)) 24.5%
+        25.5%,
+      transparent 26% 74%,
+      var(--pattern-project-color-secondary, rgba(220, 38, 38, 0.14)) 74.5%
+        75.5%,
+      transparent 76%
+    );
+
+  background-size:
+    56px 96px,
+    56px 96px,
+    56px 96px,
+    56px 96px;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  animation: projects-hexagons 14s linear infinite;
+}
+
+@keyframes projects-hexagons {
+  0% {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+
+  50% {
+    background-position:
+      28px 48px,
+      -28px 48px,
+      28px 48px,
+      -28px 48px;
+  }
+
+  100% {
+    background-position:
+      56px 96px,
+      -56px 96px,
+      56px 96px,
+      -56px 96px;
+  }
+}
+
+/* =========================================================
+   PROJECT GRID PATTERN
+   Used for Projects
+   ========================================================= */
+
+.project-grid-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  background: #0d0d10;
+  overflow: hidden;
+}
+
+.project-grid-cell {
+  position: relative;
+  border-right: 1px solid rgb(255 255 255 / 0.045);
+  border-bottom: 1px solid rgb(255 255 255 / 0.045);
+  background: color-mix(
+    in srgb,
+    var(--project-cell-color) calc(var(--project-cell-strength) * 100%),
+    transparent
+  );
+  opacity: calc(0.18 + var(--project-cell-strength));
+  transition:
+    background 180ms ease,
+    opacity 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.project-grid-cell:nth-child(7n + 3),
+.project-grid-cell:nth-child(13n + 8) {
+  background: color-mix(
+    in srgb,
+    var(--project-cell-color) calc(var(--project-cell-strength) * 72%),
+    #18181b
+  );
+}
+
+.project-grid-ripple {
+  position: absolute;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--pattern-project-color, rgb(239 68 68 / 0.45));
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: project-grid-ripple 1.25s ease-out infinite;
+}
+
+@keyframes project-grid-ripple {
+  0% {
+    opacity: 0.8;
+    scale: 0.45;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 3.2;
+  }
+}
+
+/* =========================================================
+   HOLLOW CIRCLE PATTERN
+   Used for Resume
+   ========================================================= */
+
+.pattern-circles {
+  background-image: radial-gradient(
+    circle,
+    transparent 0 6px,
+    rgba(220, 38, 38, 0.35) 7px,
+    rgba(220, 38, 38, 0.35) 8px,
+    transparent 9px
+  );
+
+  background-size: 54px 38px;
+
+  animation: circles-diagonal 10s linear infinite;
+}
+
+@keyframes circles-diagonal {
+  0% {
+    background-position: 0 0;
+  }
+
+  25% {
+    background-position: 27px 19px;
+  }
+
+  50% {
+    background-position: 54px 38px;
+  }
+
+  75% {
+    background-position: 27px 57px;
+  }
+
+  100% {
+    background-position: 0 76px;
+  }
+}
+
+.pattern-circles {
+  background-image:
+    radial-gradient(
+      circle at center,
+      var(--pattern-circle-color, rgba(220, 38, 38, 0.42)) 0 6px,
+      transparent 7px
+    ),
+    radial-gradient(
+      circle at center,
+      var(--pattern-circle-color-secondary, rgba(220, 38, 38, 0.18)) 0 6px,
+      transparent 7px
+    ),
+    radial-gradient(
+      circle at center,
+      var(--pattern-circle-color-tertiary, rgba(220, 38, 38, 0.08)) 0 6px,
+      transparent 7px
+    );
+
+  background-size:
+    54px 38px,
+    54px 38px,
+    54px 38px;
+
+  background-position:
+    0 0,
+    27px 19px,
+    0 38px;
+
+  animation: resume-circles 8s linear infinite;
+}
+
+@keyframes resume-circles {
+  0% {
+    background-position:
+      0 0,
+      27px 19px,
+      0 38px;
+  }
+
+  50% {
+    background-position:
+      27px 19px,
+      0 38px,
+      27px 57px;
+  }
+
+  100% {
+    background-position:
+      54px 38px,
+      27px 57px,
+      54px 76px;
+  }
+}
+
+/* ================================
+   Pattern Cards
+================================ */
+
+.pattern-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ================================
+   GRID
+================================ */
+.pattern-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+
+  background-size: 18px 18px;
+
+  opacity: 1;
+}
+
+.skill-pill {
+  transition: border-color 180ms ease;
+}
+
+.skill-pill:hover {
+  border-color: var(--theme-color);
+}
+
+.skills-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(63 63 70 / 0.9) transparent;
+}
+
+.skills-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.skills-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.skills-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(63 63 70 / 0.9);
+}
+
+/* =========================================================
+   FACETED MEDIA PATTERN
+   Used for Photos / Media
+   ========================================================= */
+
+.faceted-media-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  background: color-mix(in srgb, var(--tile-theme-color, #ef4444) 12%, #111116);
+  overflow: hidden;
+  transform: scale(1.03);
+}
+
+.faceted-media-pattern::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: rgb(0 0 0 / 0.38);
+  content: "";
+  pointer-events: none;
+}
+
+.faceted-media-cell {
+  position: relative;
+  background: color-mix(in srgb, var(--tile-theme-color, #ef4444) 62%, #18181b);
+  border: 1px solid rgb(8 8 12 / 0.38);
+  clip-path: polygon(0 14%, 18% 0, 72% 8%, 100% 28%, 84% 82%, 46% 100%, 8% 78%);
+  transition:
+    background 220ms ease,
+    transform 220ms ease,
+    filter 220ms ease;
+  animation: faceted-media-breathe 7s ease-in-out infinite alternate;
+}
+
+.faceted-media-cell:nth-child(3n) {
+  background: color-mix(in srgb, var(--tile-theme-color, #ef4444) 36%, #18181b);
+  transform: scale(1.08) rotate(2deg);
+}
+
+.faceted-media-cell:nth-child(4n) {
+  background: color-mix(in srgb, var(--tile-theme-color, #ef4444) 82%, #18181b);
+  clip-path: polygon(0 25%, 32% 0, 100% 18%, 82% 72%, 56% 100%, 4% 82%);
+}
+
+.faceted-media-cell:nth-child(5n) {
+  background: color-mix(in srgb, var(--tile-theme-color, #ef4444) 24%, #101014);
+  filter: brightness(0.78);
+}
+
+.faceted-media-cell:nth-child(7n) {
+  background: color-mix(in srgb, var(--tile-theme-color, #ef4444) 92%, #ffffff);
+  clip-path: polygon(0 0, 78% 12%, 100% 58%, 68% 100%, 22% 76%);
+}
+
+.faceted-media-pattern:hover .faceted-media-cell {
+  filter: brightness(1.12);
+}
+
+.faceted-media-sheen {
+  position: absolute;
+  z-index: 1;
+  inset: -30% auto -30% -35%;
+  width: 24%;
+  pointer-events: none;
+  transform: rotate(18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--tile-theme-color, #ef4444) 18%, transparent),
+    transparent
+  );
+  animation: faceted-media-sweep 7s linear infinite;
+}
+
+@keyframes faceted-media-breathe {
+  0% {
+    filter: brightness(0.86);
+  }
+  100% {
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes faceted-media-sweep {
+  0% {
+    left: -35%;
+  }
+  100% {
+    left: 115%;
+  }
+}
