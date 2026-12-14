@@ -1,5 +1,5 @@
 import { memo, useState } from "react";
-import Card from "../ui/Card";
+import Card from "../ui/card";
 import { FiArrowUpRight } from "react-icons/fi";
 
 const MediaMosaicCell = memo(function MediaMosaicCell({
