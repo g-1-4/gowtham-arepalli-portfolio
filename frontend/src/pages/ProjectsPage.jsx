@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiCalendar, FiLayers } from "react-icons/fi";
-import Card from "../components/ui/Card";
+import Card from "../components/ui/card";
 
 const projects = [
   {
