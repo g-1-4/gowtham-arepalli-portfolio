@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import Card from "../components/ui/Card";
+import Card from "../components/ui/card";
 import ContactCard from "../components/Contact/ContactCard";
 import PatternCard from "../components/PatternCard/PatternCard";
 import ThemeSwitcher from "../components/ThemeSwitcher/ThemeSwitcher";
